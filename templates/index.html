@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaZero Chess AI</title>
+    
+    <!-- Chessboard.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>
+                <i class="fas fa-chess"></i>
+                AlphaZero Chess AI
+            </h1>
+            <p class="subtitle">Play against a self-taught neural network</p>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="game-container">
+            <!-- Left Panel: Game Controls -->
+            <div class="side-panel">
+                <div class="panel-section">
+                    <h2><i class="fas fa-play-circle"></i> New Game</h2>
+                    <div class="color-selection">
+                        <button class="color-btn active" id="play-white" data-color="white">
+                            <i class="fas fa-chess-king"></i>
+                            Play as White
+                        </button>
+                        <button class="color-btn" id="play-black" data-color="black">
+                            <i class="fas fa-chess-king"></i>
+                            Play as Black
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" id="new-game-btn">
+                        <i class="fas fa-plus"></i> Start New Game
+                    </button>
+                    <button class="btn btn-analysis" id="analyze-game-btn" style="display: none;">
+                        <i class="fas fa-chart-line"></i> Analyze Game
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <h2><i class="fas fa-info-circle"></i> Game Info</h2>
+                    <div class="info-box">
+                        <div class="info-item">
+                            <span class="info-label">Status:</span>
+                            <span class="info-value" id="game-status">Ready to start</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Move:</span>
+                            <span class="info-value" id="move-count">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Your Color:</span>
+                            <span class="info-value" id="player-color">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2><i class="fas fa-history"></i> Last Move</h2>
+                    <div class="move-display" id="last-move">
+                        No moves yet
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2><i class="fas fa-robot"></i> AI Info</h2>
+                    <div class="ai-info">
+                        <p><strong>Model:</strong> AlphaZero-style</p>
+                        <p><strong>Architecture:</strong> 3 ResBlocks, 32 channels</p>
+                        <p><strong>Search:</strong> MCTS (100 simulations)</p>
+                        <p><strong>Training:</strong> 6 iterations of self-play</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Chess Board -->
+            <div class="board-container">
+                <div class="board-wrapper">
+                    <div id="thinking-overlay" class="thinking-overlay" style="display: none;">
+                        <div class="thinking-content">
+                            <div class="spinner"></div>
+                            <p>AI is thinking...</p>
+                        </div>
+                    </div>
+                    <div id="board" class="chess-board"></div>
+                </div>
+                <div class="board-controls">
+                    <button class="btn btn-secondary" id="flip-board">
+                        <i class="fas fa-sync-alt"></i> Flip Board
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Move History -->
+            <div class="side-panel">
+                <div class="panel-section">
+                    <h2><i class="fas fa-list"></i> Move History</h2>
+                    <div class="move-history" id="move-history">
+                        <p class="no-moves">No moves yet. Start a game to begin!</p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2><i class="fas fa-lightbulb"></i> Tips</h2>
+                    <div class="tips">
+                        <ul>
+                            <li>Drag and drop pieces to move</li>
+                            <li>The AI uses Monte Carlo Tree Search</li>
+                            <li>Each move takes ~5-10 seconds</li>
+                            <li>The AI improves with more training</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Banner -->
+        <div class="message-banner" id="message-banner" style="display: none;">
+            <span id="message-text"></span>
+            <button class="close-btn" id="close-message"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with PyTorch, Flask, and Chessboard.js | Powered by AlphaZero algorithm</p>
+        </footer>
+    </div>
+
+    <!-- Analysis Modal -->
+    <div class="analysis-modal" id="analysis-modal" style="display: none;">
+        <div class="analysis-modal-content">
+            <div class="analysis-modal-header">
+                <h2><i class="fas fa-chart-line"></i> Game Analysis</h2>
+                <button class="close-btn" id="close-analysis"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="analysis-modal-body" id="analysis-content">
+                <!-- Analysis content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery (required for Chessboard.js) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Chess.js for move validation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    
+    <!-- Chessboard.js -->
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
+
