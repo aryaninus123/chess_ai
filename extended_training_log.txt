@@ -1,0 +1,116 @@
+[2025-10-02 18:08:55] ======================================================================
+[2025-10-02 18:08:55] 🎯 EXTENDED QUALITY TRAINING STARTED 🎯
+[2025-10-02 18:08:55] ======================================================================
+[2025-10-02 18:08:55] Device: cpu
+[2025-10-02 18:08:55] Strategy: Quality over Quantity
+[2025-10-02 18:08:55] Expected Duration: 3-5 hours
+[2025-10-02 18:08:55] ======================================================================
+[2025-10-02 18:08:55] 
+Checking Stockfish availability...
+[2025-10-02 18:08:55] ✓ Stockfish is ready!
+[2025-10-02 18:08:55] 
+======================================================================
+[2025-10-02 18:08:55] PHASE 1: DEEP SUPERVISED LEARNING
+[2025-10-02 18:08:55] ======================================================================
+[2025-10-02 18:08:55] Learning deeply from master games...
+[2025-10-02 18:08:55] 200 epochs - each game will be learned thoroughly
+[2025-10-02 18:33:12] ✓ Phase 1 complete! Time: 24.3 minutes
+[2025-10-02 18:33:12] ✓ Saved to: checkpoints/extended_phase1_supervised.pt
+[2025-10-02 18:33:12] 
+======================================================================
+[2025-10-02 18:33:12] PHASE 2: EXTENDED STOCKFISH TRAINING
+[2025-10-02 18:33:12] ======================================================================
+[2025-10-02 18:33:12] Playing 200 games against Stockfish...
+[2025-10-02 18:33:12] Learning tactics, strategy, and positional play
+[2025-10-02 18:33:12]   Game 1/200...
+[2025-10-02 18:33:18]   Game 11/200...
+[2025-10-02 18:33:24]     Progress: AI 0 - Stockfish 20 - Draws 0
+[2025-10-02 18:33:24]     Training examples so far: 367
+[2025-10-02 18:33:24]   Game 21/200...
+[2025-10-02 18:33:29]   Game 31/200...
+[2025-10-02 18:33:35]     Progress: AI 0 - Stockfish 40 - Draws 0
+[2025-10-02 18:33:35]     Training examples so far: 756
+[2025-10-02 18:33:35]   Game 41/200...
+[2025-10-02 18:33:39]   Game 51/200...
+[2025-10-02 18:33:45]     Progress: AI 0 - Stockfish 60 - Draws 0
+[2025-10-02 18:33:45]     Training examples so far: 1145
+[2025-10-02 18:33:45]   Game 61/200...
+[2025-10-02 18:33:49]   Game 71/200...
+[2025-10-02 18:33:54]     Progress: AI 0 - Stockfish 80 - Draws 0
+[2025-10-02 18:33:54]     Training examples so far: 1497
+[2025-10-02 18:33:54]   Game 81/200...
+[2025-10-02 18:33:59]   Game 91/200...
+[2025-10-02 18:34:03]     Progress: AI 0 - Stockfish 100 - Draws 0
+[2025-10-02 18:34:03]     Training examples so far: 1826
+[2025-10-02 18:34:03]   Game 101/200...
+[2025-10-02 18:34:09]   Game 111/200...
+[2025-10-02 18:34:14]     Progress: AI 0 - Stockfish 120 - Draws 0
+[2025-10-02 18:34:14]     Training examples so far: 2185
+[2025-10-02 18:34:14]   Game 121/200...
+[2025-10-02 18:34:18]   Game 131/200...
+[2025-10-02 18:34:22]     Progress: AI 0 - Stockfish 140 - Draws 0
+[2025-10-02 18:34:22]     Training examples so far: 2532
+[2025-10-02 18:34:22]   Game 141/200...
+[2025-10-02 18:34:27]   Game 151/200...
+[2025-10-02 18:34:32]     Progress: AI 0 - Stockfish 160 - Draws 0
+[2025-10-02 18:34:32]     Training examples so far: 2877
+[2025-10-02 18:34:32]   Game 161/200...
+[2025-10-02 18:34:37]   Game 171/200...
+[2025-10-02 18:34:41]     Progress: AI 0 - Stockfish 180 - Draws 0
+[2025-10-02 18:34:41]     Training examples so far: 3241
+[2025-10-02 18:34:41]   Game 181/200...
+[2025-10-02 18:34:45]   Game 191/200...
+[2025-10-02 18:34:49]     Progress: AI 0 - Stockfish 200 - Draws 0
+[2025-10-02 18:34:49]     Training examples so far: 3566
+[2025-10-02 18:34:49] 
+✓ Completed 200 games!
+[2025-10-02 18:34:49] Final Score: AI 0 - Stockfish 200 - Draws 0
+[2025-10-02 18:34:49] Generated 3566 training examples
+[2025-10-02 18:34:49] Time elapsed: 25.9 minutes
+[2025-10-02 18:34:49] 
+Training on Stockfish data (multiple passes)...
+[2025-10-02 18:34:49] Training on 3566 positions...
+[2025-10-02 18:34:49] 
+  Pass 1: Normal learning rate (0.001)
+[2025-10-02 19:24:51] 
+  Pass 2: Refinement (0.0005)
+[2025-10-02 19:58:33] 
+  Pass 3: Fine-tuning (0.0001)
+[2025-10-02 20:15:24] 
+✓ Phase 2 complete! Time: 126.5 minutes
+[2025-10-02 20:15:24] ✓ Saved to: checkpoints/extended_phase2_stockfish.pt
+[2025-10-02 20:15:24] 
+======================================================================
+[2025-10-02 20:15:24] PHASE 3: FINAL REFINEMENT
+[2025-10-02 20:15:24] ======================================================================
+[2025-10-02 20:15:24] Final training pass to consolidate all learning...
+[2025-10-02 20:31:35] ✓ Phase 3 complete!
+[2025-10-02 20:31:35] ✓ Saved to: checkpoints/extended_FINAL.pt
+[2025-10-02 20:31:35] 
+======================================================================
+[2025-10-02 20:31:35] 🎉 EXTENDED QUALITY TRAINING COMPLETE! 🎉
+[2025-10-02 20:31:35] ======================================================================
+[2025-10-02 20:31:35] 
+Total training time: 142.7 minutes (2.4 hours)
+[2025-10-02 20:31:35] 
+Training Summary:
+[2025-10-02 20:31:35]   ✓ Phase 1: Deep supervised learning (200 epochs)
+[2025-10-02 20:31:35]   ✓ Phase 2: 200 games vs Stockfish + 3 training passes
+[2025-10-02 20:31:35]   ✓ Phase 3: Final refinement
+[2025-10-02 20:31:35] 
+Stockfish Game Results:
+[2025-10-02 20:31:35]   AI Wins: 0
+[2025-10-02 20:31:35]   Stockfish Wins: 200
+[2025-10-02 20:31:35]   Draws: 0
+[2025-10-02 20:31:35]   Win Rate: 0.0%
+[2025-10-02 20:31:35] 
+Final model saved to:
+[2025-10-02 20:31:35]   checkpoints/extended_FINAL.pt
+[2025-10-02 20:31:35] 
+To play against your trained AI:
+[2025-10-02 20:31:35]   python update_web_model.py checkpoints/extended_FINAL.pt 10 128
+[2025-10-02 20:31:35]   python app.py
+[2025-10-02 20:31:35] ======================================================================
+[2025-10-02 20:31:35] 
+🎯 Your AI is now MUCH smarter from quality training! 🎯
+

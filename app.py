@@ -16,12 +16,12 @@ app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
 
 # Global variables for the AI
-MODEL_PATH = 'checkpoints/checkpoint_iter_5.pt'
+MODEL_PATH = 'checkpoints/checkpoint_iter_10.pt'
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 print(f"Loading AI model from {MODEL_PATH}...")
-# Create network with same architecture as training (3 blocks, 32 channels)
-network = AlphaZeroNet(num_residual_blocks=3, num_channels=32)
+# Create network with same architecture as training (10 blocks, 128 channels)
+network = AlphaZeroNet(num_residual_blocks=10, num_channels=128)
 checkpoint = torch.load(MODEL_PATH, map_location=device)
 network.load_state_dict(checkpoint['model_state_dict'])
 network.to(device)
